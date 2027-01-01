@@ -3,7 +3,7 @@ package cli
 import (
 	"runtime"
 
-	"github.com/DrewAPicture/cyall-cli/internal/api"
+	"github.com/ContextYall/cyall/internal/api"
 )
 
 // Exit codes. Scripts and agents rely on these: keep them stable.

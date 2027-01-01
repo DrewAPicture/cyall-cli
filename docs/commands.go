@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/DrewAPicture/cyall-cli/internal/cli"
+	"github.com/ContextYall/cyall/internal/cli"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DrewAPicture/cyall-cli/internal/cli"
+	"github.com/ContextYall/cyall/internal/cli"
 )
 
 func build(t *testing.T) string {

@@ -7,7 +7,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"github.com/DrewAPicture/cyall-cli/internal/cli"
+	"github.com/ContextYall/cyall/internal/cli"
 )
 
 // Set by the release build with -ldflags "-X main.version=...".

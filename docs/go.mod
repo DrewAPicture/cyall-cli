@@ -1,11 +1,11 @@
-module github.com/DrewAPicture/cyall-cli/docs
+module github.com/ContextYall/cyall/docs
 
 go 1.26.0
 
-replace github.com/DrewAPicture/cyall-cli => ../
+replace github.com/ContextYall/cyall => ../
 
 require (
-	github.com/DrewAPicture/cyall-cli v0.0.0-00010101000000-000000000000
+	github.com/ContextYall/cyall v0.0.0-00010101000000-000000000000
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.9
 	github.com/yuin/goldmark v1.8.8

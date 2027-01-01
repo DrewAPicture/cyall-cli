@@ -56,8 +56,8 @@ release:
   # releases/latest (install.sh) skips.
   prerelease: auto
   github:
-    owner: DrewAPicture
-    name: cyall-cli
+    owner: ContextYall
+    name: cyall
   extra_files:
     - glob: ./install.sh
 
@@ -67,7 +67,7 @@ homebrew_casks:
     binaries: [cyall]
     # Prereleases don't update the cask.
     skip_upload: auto
-    homepage: https://drewapicture.github.io/cyall-cli/
+    homepage: https://docs.contextyall.dev/
     description: Command-line client for the ContextY'all context store
     repository:
       owner: DrewAPicture

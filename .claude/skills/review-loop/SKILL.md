@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Run a cyall-cli PR through the review loop (this repo only). Each round uses the code-review skill, then fixes important findings, and rounds repeat until one comes back clean. Then merge. Use on every PR into main, and when asked to "run it through the review loop" or to review, fix and merge a cyall-cli PR.
+description: Run a cyall PR through the review loop (this repo only). Each round uses the code-review skill, then fixes important findings, and rounds repeat until one comes back clean. Then merge. Use on every PR into main, and when asked to "run it through the review loop" or to review, fix and merge a cyall PR.
 ---
 
 # The review loop
@@ -26,7 +26,7 @@ Release PRs (`release/x.y.z` branches in this repository, made by the `release` 
 5. **Security-sensitive PRs also get one `security-review` pass.** That means PRs touching how keys are read, stored, sent or shown (`internal/config/resolve.go`, the credential store, `KeyPrefix`, `CYALL_KEY`, `login`), which host a key goes to, TLS or redirects (`internal/api/`, `NormalizeHost`), the `.cyall.toml` search and its trust checks, printing server text to a terminal (`safeText`, `safeLine`), `install.sh`, or the release workflow and its secrets (`.github/workflows/release.yml`, `.goreleaser.yaml`). Run it before the final clean round, not after it. Real findings from it get fixed the same way, and any fix it pushes starts a new `code-review` round on the new head: no commit merges without a clean round on it. If a later fix touches any of these paths, the `security-review` pass runs again on the new head before the final clean round.
 6. **Stop after 8 rounds.** If round 8 still finds important issues, stop and ask Drew, with the open findings.
 7. **Bring the final head up to date.** Run `git fetch origin main`, then check whether `origin/main` has moved. If it has, merge it into the branch with `git merge --no-ff origin/main`, resolve any conflicts and re-run the step 1 checks. Never rebase or force-push. A merge of `main` always gets another review round on the merged head, and the `security-review` pass runs again first if the merge touched a step 5 path. Repeat until a clean round lands on a head that's up to date with `origin/main`.
-8. **Squash-merge the PR into `main`** once CI is green on the final head (`gh api -X PUT repos/DrewAPicture/cyall-cli/pulls/<N>/merge -f merge_method=squash -f sha=<head>`). If GitHub refuses the merge, stop and ask Drew. Never bypass branch protection without Drew's explicit OK. Then tell Drew the number of rounds, the important fixes in plain words, and any nits left open.
+8. **Squash-merge the PR into `main`** once CI is green on the final head (`gh api -X PUT repos/ContextYall/cyall/pulls/<N>/merge -f merge_method=squash -f sha=<head>`). If GitHub refuses the merge, stop and ask Drew. Never bypass branch protection without Drew's explicit OK. Then tell Drew the number of rounds, the important fixes in plain words, and any nits left open.
 
 ## Stop and ask Drew
 

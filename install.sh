@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install cyall from GitHub Releases on macOS or Linux.
 #
-#   curl -fsSL https://github.com/DrewAPicture/cyall-cli/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/ContextYall/cyall/releases/latest/download/install.sh | sh
 #
 # Settings (environment variables):
 #   CYALL_VERSION      version to install, such as 1.2.3 or v1.2.3 (default: latest)
@@ -12,7 +12,7 @@
 # anything is installed.
 set -eu
 
-repo="DrewAPicture/cyall-cli"
+repo="ContextYall/cyall"
 
 fail() {
 	echo "cyall install: $*" >&2

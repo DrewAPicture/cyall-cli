@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/DrewAPicture/cyall-cli/internal/config"
+	"github.com/ContextYall/cyall/internal/config"
 	"github.com/spf13/cobra"
 )
 

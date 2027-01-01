@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DrewAPicture/cyall-cli/internal/fakeserver"
+	"github.com/ContextYall/cyall/internal/fakeserver"
 )
 
 var ada = []string{"--first-name", "Ada", "--last-name", "Lovelace", "--email", "ada@example.com"}

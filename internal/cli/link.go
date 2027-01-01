@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/DrewAPicture/cyall-cli/internal/config"
+	"github.com/ContextYall/cyall/internal/config"
 )
 
 // shortHost is the short address for links to entries on DefaultHost.

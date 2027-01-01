@@ -30,7 +30,7 @@ Uninstalling leaves your profiles and saved keys in place. To remove those too, 
 For macOS and Linux without Homebrew:
 
 ```bash
-curl -fsSL https://github.com/DrewAPicture/cyall-cli/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/ContextYall/cyall/releases/latest/download/install.sh | sh
 ```
 
 The script downloads the latest release for your system and checks it against that release's `checksums.txt`. It puts `cyall` in `/usr/local/bin` if you can write there, else in `~/.local/bin`.
@@ -43,14 +43,14 @@ The script downloads the latest release for your system and checks it against th
 Set them on the `sh` side of the pipe:
 
 ```bash
-curl -fsSL https://github.com/DrewAPicture/cyall-cli/releases/latest/download/install.sh | CYALL_INSTALL_DIR="$HOME/bin" sh
+curl -fsSL https://github.com/ContextYall/cyall/releases/latest/download/install.sh | CYALL_INSTALL_DIR="$HOME/bin" sh
 ```
 
 To read the script before running it, download it and run it with `sh install.sh`. Run it again to update.
 
 ## Windows
 
-1. Download `cyall_<version>_windows_amd64.zip` from [Releases](https://github.com/DrewAPicture/cyall-cli/releases), or the `arm64` file for an ARM machine.
+1. Download `cyall_<version>_windows_amd64.zip` from [Releases](https://github.com/ContextYall/cyall/releases), or the `arm64` file for an ARM machine.
 2. Unzip it.
 3. Move `cyall.exe` to a folder on your `PATH`.
 
@@ -61,7 +61,13 @@ Then run `cyall login` in a new terminal.
 With Go 1.26 or later:
 
 ```bash
-go install github.com/DrewAPicture/cyall-cli/cmd/cyall@latest
+go install github.com/ContextYall/cyall/cmd/cyall@latest
+```
+
+That address needs `cyall` newer than 0.3.0. For 0.3.0, the module has its earlier name:
+
+```bash
+go install github.com/DrewAPicture/cyall-cli/cmd/cyall@v0.3.0
 ```
 
 ## Check that it works

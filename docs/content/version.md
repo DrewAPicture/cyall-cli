@@ -11,4 +11,4 @@ cyall version
 cyall version --json
 ```
 
-`cyall --version` prints the version alone. The [changelog](https://github.com/DrewAPicture/cyall-cli/blob/main/CHANGELOG.md) lists what changed in each one.
+`cyall --version` prints the version alone. The [changelog](https://github.com/ContextYall/cyall/blob/main/CHANGELOG.md) lists what changed in each one.

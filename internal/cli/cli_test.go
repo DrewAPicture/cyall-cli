@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/DrewAPicture/cyall-cli/internal/config"
-	"github.com/DrewAPicture/cyall-cli/internal/fakeserver"
+	"github.com/ContextYall/cyall/internal/config"
+	"github.com/ContextYall/cyall/internal/fakeserver"
 	"github.com/zalando/go-keyring"
 )
 

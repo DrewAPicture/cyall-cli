@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/DrewAPicture/cyall-cli/internal/api"
-	"github.com/DrewAPicture/cyall-cli/internal/config"
+	"github.com/ContextYall/cyall/internal/api"
+	"github.com/ContextYall/cyall/internal/config"
 	"github.com/spf13/cobra"
 )
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Agent-facing context for `cyall-cli`: `cyall`, the command-line client for the ContextY'all `/v1` API, written in Go.
+Agent-facing context for `cyall`: the command-line client for the ContextY'all `/v1` API, written in Go.
 
 ## Layout
 
@@ -9,7 +9,7 @@ Agent-facing context for `cyall-cli`: `cyall`, the command-line client for the C
 - `internal/config/`: profiles (`config.toml`), the per-repository `.cyall.toml`, keys in the OS credential store, and `Resolve`, which decides which host, project and key a command uses.
 - `internal/cli/`: the commands (cobra). `App` holds every outside dependency (stdio, TTY flags, HTTP client, editor), so tests run commands in-process.
 - `internal/fakeserver/`: an in-memory stand-in for the API that tests run against. Keep its status codes, error codes, ETags and pagination in step with the server.
-- `docs/`: the reference site, https://drewapicture.github.io/cyall-cli/. A separate Go module, so its Markdown library stays out of `cyall`. Pages are Markdown in `docs/content/`; `docs/build.go` holds the menu.
+- `docs/`: the reference site, https://docs.contextyall.dev/. A separate Go module, so its Markdown library stays out of `cyall`. Pages are Markdown in `docs/content/`; `docs/build.go` holds the menu.
 
 ## Pull requests
 
@@ -28,7 +28,7 @@ Agent-facing context for `cyall-cli`: `cyall`, the command-line client for the C
 
 - **This repo is public.** Keep it generic: no keys, account details or notes about anyone's hosting setup, in code, docs, commits, PRs or issues. `https://contextyall.dev` as the default server is fine.
 - **Help is part of the product.** Every command and subcommand needs a `Short`, a `Long` when there's more to say, and an `Example`; a test fails otherwise. `cyall help <cmd>`, `cyall <cmd> -h` and `cyall <group> help <sub>` must all work.
-- **Keep the reference site up to date, in the same PR as the change.** https://drewapicture.github.io/cyall-cli/ is built from `docs/content/`, and merging to `main` publishes it. A PR that changes what users see (commands, flags, prompts, messages the docs quote, exit codes, `--json` output, configuration, installing) updates every page it affects; a new command gets its own page and a place in the menu in `docs/build.go`. The site goes live before the next release does, so a page for something unreleased says which version it needs. The README only covers installing and a first run. Use `<!-- usage cmd -->` and `<!-- flags cmd -->` rather than typing usage lines or flag tables, and link pages as `page.md#section`.
+- **Keep the reference site up to date, in the same PR as the change.** https://docs.contextyall.dev/ is built from `docs/content/`, and merging to `main` publishes it. A PR that changes what users see (commands, flags, prompts, messages the docs quote, exit codes, `--json` output, configuration, installing) updates every page it affects; a new command gets its own page and a place in the menu in `docs/build.go`. The site goes live before the next release does, so a page for something unreleased says which version it needs. The README only covers installing and a first run. Use `<!-- usage cmd -->` and `<!-- flags cmd -->` rather than typing usage lines or flag tables, and link pages as `page.md#section`.
 - **Exit codes and `--json` output are an interface.** Scripts and agents depend on them (see `internal/cli/exit.go` and `docs/content/exit-codes.md`). Changing one is a breaking change.
 - **Never print a full API key**, in output, errors or `--verbose` logs. Show `config.KeyPrefix` instead. Keys go only in the OS credential store or `CYALL_KEY`; there is no plain-text fallback, by design.
 - **No prompts without a terminal.** When stdin or stdout isn't a TTY, a command that would ask must fail with a message naming the flag that answers it.

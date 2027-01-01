@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/DrewAPicture/cyall-cli/internal/config"
+	"github.com/ContextYall/cyall/internal/config"
 )
 
 func (h *harness) repo() {

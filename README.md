@@ -4,7 +4,7 @@
 
 It runs on macOS, Linux and Windows as a single binary, works the same for people and for agents, and keeps API keys in your OS credential store.
 
-**[Read the docs](https://drewapicture.github.io/cyall-cli/)** for guides, every command, and troubleshooting.
+**[Read the docs](https://docs.contextyall.dev/)** for guides, every command, and troubleshooting.
 
 ## Install
 
@@ -14,7 +14,7 @@ With [Homebrew](https://brew.sh), on macOS or Linux:
 brew install drewapicture/tap/cyall
 ```
 
-There's also an [install script, a Windows download and `go install`](https://drewapicture.github.io/cyall-cli/install).
+There's also an [install script, a Windows download and `go install`](https://docs.contextyall.dev/install).
 
 ## Get started
 

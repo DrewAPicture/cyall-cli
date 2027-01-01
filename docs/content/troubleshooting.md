@@ -63,4 +63,4 @@ With `go install`, the folder is `$(go env GOPATH)/bin`.
 cyall get roadmap -v
 ```
 
-Still stuck? [Open an issue](https://github.com/DrewAPicture/cyall-cli/issues), and leave your API key out of it.
+Still stuck? [Open an issue](https://github.com/ContextYall/cyall/issues), and leave your API key out of it.

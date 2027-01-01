@@ -11,7 +11,7 @@ Notable changes to `cyall`, newest first. Each release adds a section headed `##
 - `cyall login` suggests the repository's server, and asks whether you trust it if you have never logged in to it.
 - **Changed:** with no server set anywhere, `cyall` uses `https://contextyall.dev` instead of stopping.
 - **Changed:** `cyall status` with nothing set up checks that server. It still exits 4 when the server answers, but 6 when it can't be reached, and `--json` prints the server's state instead of an error.
-- A guide to linking code to entries: https://drewapicture.github.io/cyall-cli/links
+- A guide to linking code to entries: https://docs.contextyall.dev/links
 
 ## [0.2.0] - 2026-12-31
 
@@ -21,7 +21,7 @@ Notable changes to `cyall`, newest first. Each release adds a section headed `##
 - **Changed:** `put` and `rm` refuse an empty `--if-match` with exit code 2 and change nothing. Before, they ignored it and skipped the version check.
 - `cyall login` asks again, up to three times, when the pasted key is empty or isn't a valid key.
 - An API key given as a server address is refused before any request, and error messages and `--verbose` logs hide keys given in the wrong place.
-- A reference site: https://drewapicture.github.io/cyall-cli/
+- A reference site: https://docs.contextyall.dev/
 
 ## [0.1.0] - 2026-12-23
 

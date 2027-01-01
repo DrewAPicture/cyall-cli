@@ -52,13 +52,13 @@ Only merge the release PR when the user means to ship. "Cut a release" means ope
 
    No attribution trailers in the commit.
 
-5. **Write the release notes.** The GitHub release shows exactly what's between the markers in the PR body. GitHub's generated notes are a fine starting point (`gh api -X POST repos/DrewAPicture/cyall-cli/releases/generate-notes -f tag_name=v<new-version> -f target_commitish=release/<new-version> -f previous_tag_name=$last --jq .body`; leave out `previous_tag_name` for the first release), but check them against step 2's list. The shape:
+5. **Write the release notes.** The GitHub release shows exactly what's between the markers in the PR body. GitHub's generated notes are a fine starting point (`gh api -X POST repos/ContextYall/cyall/releases/generate-notes -f tag_name=v<new-version> -f target_commitish=release/<new-version> -f previous_tag_name=$last --jq .body`; leave out `previous_tag_name` for the first release), but check them against step 2's list. The shape:
 
    ```markdown
    ## What's Changed
-   * <PR title> by @<author> in https://github.com/DrewAPicture/cyall-cli/pull/<N>
+   * <PR title> by @<author> in https://github.com/ContextYall/cyall/pull/<N>
 
-   **Full Changelog**: https://github.com/DrewAPicture/cyall-cli/compare/<last>...v<new-version> (first release: https://github.com/DrewAPicture/cyall-cli/commits/v<new-version>)
+   **Full Changelog**: https://github.com/ContextYall/cyall/compare/<last>...v<new-version> (first release: https://github.com/ContextYall/cyall/commits/v<new-version>)
 
    ## Upgrade notes
    * <anything users or scripts need to know>
@@ -79,22 +79,22 @@ Only merge the release PR when the user means to ship. "Cut a release" means ope
    ```
 
    ```bash
-   gh api repos/DrewAPicture/cyall-cli/pulls \
+   gh api repos/ContextYall/cyall/pulls \
      -f title="v<new-version> Release" -f head="release/<new-version>" -f base=main \
      -F body=@body.md --jq .html_url
    ```
 
-   Then assign it to `DrewAPicture` (`gh api -X POST repos/DrewAPicture/cyall-cli/issues/<N>/assignees -f "assignees[]=DrewAPicture"`). Report the link. Stop here unless the user asked to ship.
+   Then assign it to `DrewAPicture` (`gh api -X POST repos/ContextYall/cyall/issues/<N>/assignees -f "assignees[]=DrewAPicture"`). Report the link. Stop here unless the user asked to ship.
 
 7. **Before merging, check `main` hasn't moved** since you branched (`git fetch origin main && git log --oneline release/<new-version>..origin/main`). A squash merge would ship those commits too, so if there are any, merge `origin/main` into the release branch (`git merge --no-ff origin/main`), add them to the CHANGELOG section and the notes, and push.
 
-8. **Squash-merge it** (`gh api -X PUT repos/DrewAPicture/cyall-cli/pulls/<N>/merge -f merge_method=squash`). Never bypass branch protection; if GitHub refuses, ask the user.
+8. **Squash-merge it** (`gh api -X PUT repos/ContextYall/cyall/pulls/<N>/merge -f merge_method=squash`). Never bypass branch protection; if GitHub refuses, ask the user.
 
-9. **Check that it shipped.** Find the run with `gh api "repos/DrewAPicture/cyall-cli/actions/runs?per_page=5" --jq '.workflow_runs[] | [.name, .event, .head_branch, .status, .conclusion, .html_url] | @tsv'`. Every closed PR starts a "Release" run that's skipped; the one to look at has the release branch as its `head_branch` and should succeed. Report the release link (`https://github.com/DrewAPicture/cyall-cli/releases/tag/v<new-version>`) and the install line (`brew install drewapicture/tap/cyall`).
+9. **Check that it shipped.** Find the run with `gh api "repos/ContextYall/cyall/actions/runs?per_page=5" --jq '.workflow_runs[] | [.name, .event, .head_branch, .status, .conclusion, .html_url] | @tsv'`. Every closed PR starts a "Release" run that's skipped; the one to look at has the release branch as its `head_branch` and should succeed. Report the release link (`https://github.com/ContextYall/cyall/releases/tag/v<new-version>`) and the install line (`brew install drewapicture/tap/cyall`).
 
 ## If something goes wrong
 
 - **Failed before tagging** (a CHANGELOG mismatch, a failing test): nothing was published. Fix it with a follow-up PR into `main`; if the release PR's version was wrong, ask the user how to proceed. Then push the tag by hand (`git tag v<new-version> <commit on main> && git push origin v<new-version>`) only if the user asks; a tag push runs the same workflow and GoReleaser writes the notes from the commits.
-- **Failed after tagging** (GoReleaser, the tap push): re-run the whole run (`gh api -X POST repos/DrewAPicture/cyall-cli/actions/runs/<run_id>/rerun`). The tag step accepts an existing tag on the same commit. If GoReleaser had already created the release, delete that release in the GitHub UI first (the user has to; cloud sessions can't), or the re-run fails on it.
+- **Failed after tagging** (GoReleaser, the tap push): re-run the whole run (`gh api -X POST repos/ContextYall/cyall/actions/runs/<run_id>/rerun`). The tag step accepts an existing tag on the same commit. If GoReleaser had already created the release, delete that release in the GitHub UI first (the user has to; cloud sessions can't), or the re-run fails on it.
 - **The tap push was refused:** the `HOMEBREW_TAP_TOKEN` secret is missing, expired or lacks Contents write on the tap. The user replaces it, then re-runs.
 - Don't create tags or releases from a cloud session except as above; the proxy refuses releases.
